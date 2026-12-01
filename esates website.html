@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> MUKUL Estates | Architectural &amp; Luxury Real Estate Platform</title>
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --color-navy: #12202f;
+      --color-navy-light: #1e3248;
+      --color-slate: #475569;
+      --color-muted: #64748b;
+      --color-alabaster: #f9f7f4;
+      --color-sand: #f1ede6;
+      --color-surface: #ffffff;
+      --color-border: #e5e0d8;
+      --color-terracotta: #b85d3b;
+      --color-terracotta-dark: #964729;
+      --color-gold: #c69c53;
+      --color-gold-soft: #f5efe2;
+      --color-success: #2a6f4e;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 4px 14px rgba(18, 32, 47, 0.05);
+      --shadow-md: 0 12px 30px rgba(18, 32, 47, 0.09);
+      --shadow-lg: 0 22px 48px rgba(18, 32, 47, 0.16);
+
+      --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-navy);
+      background-color: var(--color-alabaster);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. HEADER & RESPONSIVE NAVIGATION (CSS-ONLY HAMBURGER MENU)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(249, 247, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 5rem;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-navy);
+    }
+
+    .brand-mark {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--color-navy), var(--color-navy-light));
+      color: var(--color-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      border: 1px solid rgba(198, 156, 83, 0.45);
+    }
+
+    .brand-logo span em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--color-terracotta);
+    }
+
+    .nav-toggle-input {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0.5rem;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+
+    .nav-toggle-label span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-navy);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--color-slate);
+      position: relative;
+      padding-block: 0.35rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-terracotta);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-navy);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--color-navy);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(18, 32, 47, 0.16);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-terracotta);
+      box-shadow: 0 8px 20px rgba(184, 93, 59, 0.28);
+    }
+
+    .btn-accent {
+      background-color: var(--color-terracotta);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--color-terracotta-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--color-border);
+      color: var(--color-navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-navy);
+      background-color: var(--color-surface);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION & ADVANCED PROPERTY SEARCH FORM
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding-block: 4.5rem 5.5rem;
+      background:
+        linear-gradient(110deg, rgba(18, 32, 47, 0.92) 0%, rgba(18, 32, 47, 0.74) 55%, rgba(18, 32, 47, 0.52) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: #ffffff;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(198, 156, 83, 0.18);
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      color: #f4d9a3;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #e8c37d;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 56ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-stat-item dt {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .hero-stat-item dd {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 0.2rem;
+    }
+
+    /* Hero Featured Spotlight Card */
+    .hero-spotlight {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      color: #ffffff;
+    }
+
+    .hero-spotlight-media {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-spotlight-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spotlight-tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background-color: var(--color-navy);
+      color: #f4d9a3;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-spotlight h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-spotlight p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1rem;
+    }
+
+    .hero-spotlight-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .spotlight-price {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f4d9a3;
+    }
+
+    /* Search & Filter Form Bar */
+    .search-bar-wrapper {
+      margin-top: -2.75rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    .property-search-form {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .search-form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr auto;
+      gap: 1.15rem;
+      align-items: end;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .form-field label,
+    .form-field legend {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-slate);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 2.95rem;
+      padding-inline: 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-alabaster);
+      color: var(--color-navy);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-terracotta);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.14);
+    }
+
+    /* Custom Bedroom Radio Pills inside Search Form */
+    .bed-fieldset {
+      border: none;
+    }
+
+    .bed-pills {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .bed-pills input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bed-pills label {
+      flex: 1;
+      height: 2.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-alabaster);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-navy);
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+      transition: all var(--transition);
+    }
+
+    .bed-pills input[type="radio"]:checked + label {
+      background-color: var(--color-navy);
+      border-color: var(--color-navy);
+      color: #ffffff;
+    }
+
+    .bed-pills label:hover {
+      border-color: var(--color-terracotta);
+    }
+
+    .search-submit-btn {
+      height: 2.95rem;
+      padding-inline: 1.65rem;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       4. MAIN CATALOGUE LAYOUT: PURE-CSS CATEGORY FILTER TABS + SIDEBAR + GRID
+       ========================================================================== */
+    .catalogue-section {
+      padding-block: 4.5rem 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--color-terracotta);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--color-navy);
+    }
+
+    .section-desc {
+      color: var(--color-slate);
+      max-width: 54ch;
+      margin-top: 0.5rem;
+    }
+
+    /* Pure-CSS Radio Filter Controls */
+    .filter-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filter-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.15rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-tab-label {
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-slate);
+      background-color: var(--color-alabaster);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-tab-label:hover {
+      color: var(--color-navy);
+      border-color: var(--color-border);
+    }
+
+    /* Active State for Pure-CSS Filter Tabs */
+    #filter-all:checked ~ .filter-tabs-bar label[for="filter-all"],
+    #filter-villa:checked ~ .filter-tabs-bar label[for="filter-villa"],
+    #filter-penthouse:checked ~ .filter-tabs-bar label[for="filter-penthouse"],
+    #filter-modern:checked ~ .filter-tabs-bar label[for="filter-modern"],
+    #filter-waterfront:checked ~ .filter-tabs-bar label[for="filter-waterfront"] {
+      background-color: var(--color-navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(18, 32, 47, 0.18);
+    }
+
+    /* Filtering Logic using General Sibling Combinator (~) */
+    #filter-villa:checked ~ .catalogue-layout .property-card:not([data-category~="villa"]),
+    #filter-penthouse:checked ~ .catalogue-layout .property-card:not([data-category~="penthouse"]),
+    #filter-modern:checked ~ .catalogue-layout .property-card:not([data-category~="modern"]),
+    #filter-waterfront:checked ~ .catalogue-layout .property-card:not([data-category~="waterfront"]) {
+      display: none;
+    }
+
+    .filter-status-text {
+      font-size: 0.86rem;
+      color: var(--color-muted);
+      font-weight: 500;
+    }
+
+    /* Catalogue Two-Column Layout (Main Grid + Refinement Sidebar) */
+    .catalogue-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Property Listing Grid */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.85rem;
+    }
+
+    /* ==========================================================================
+       5. PROPERTY CARDS WITH HOVER MULTI-IMAGE GALLERY & ELEVATION EFFECTS
+       ========================================================================== */
+    .property-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(198, 156, 83, 0.55);
+    }
+
+    /* Interactive Hover Image Gallery Strip */
+    .card-gallery {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      background-color: var(--color-navy);
+    }
+
+    .gallery-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.45s ease, transform 0.65s ease;
+    }
+
+    .gallery-slide.slide-1 {
+      opacity: 1;
+    }
+
+    .property-card:hover .gallery-slide.slide-1 {
+      transform: scale(1.05);
+    }
+
+    /* Hover Zones for Instant CSS-Only Photo Switching */
+    .gallery-zones {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-zone {
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .gallery-dots {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 32, 47, 0.58);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .gallery-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-dots span:first-child {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    /* Switch Slides on Hovering Zone 2 or Zone 3 */
+    .gallery-zones:has(.zone-2:hover) ~ .gallery-track .slide-1,
+    .gallery-zones:has(.zone-3:hover) ~ .gallery-track .slide-1 {
+      opacity: 0;
+    }
+
+    .gallery-zones:has(.zone-2:hover) ~ .gallery-track .slide-2 {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .gallery-zones:has(.zone-3:hover) ~ .gallery-track .slide-3 {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .gallery-zones:has(.zone-2:hover) ~ .gallery-dots span:nth-child(1),
+    .gallery-zones:has(.zone-3:hover) ~ .gallery-dots span:nth-child(1) {
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(1);
+    }
+
+    .gallery-zones:has(.zone-2:hover) ~ .gallery-dots span:nth-child(2),
+    .gallery-zones:has(.zone-3:hover) ~ .gallery-dots span:nth-child(3) {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-status {
+      background-color: var(--color-navy);
+      color: #ffffff;
+    }
+
+    .badge-featured {
+      background-color: var(--color-gold);
+      color: var(--color-navy);
+    }
+
+    .badge-new {
+      background-color: var(--color-terracotta);
+      color: #ffffff;
+    }
+
+    .card-body {
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-price {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    .card-type {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-terracotta);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-title a:hover {
+      color: var(--color-terracotta);
+    }
+
+    .card-location {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Property Specs List */
+    .card-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      padding-block: 0.85rem;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--color-slate);
+    }
+
+    .card-specs li {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-specs strong {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-agent-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-agent-mini img {
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--color-border);
+    }
+
+    .card-agent-mini span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-slate);
+    }
+
+    .btn-card-detail {
+      padding: 0.52rem 0.95rem;
+      font-size: 0.83rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-sand);
+      color: var(--color-navy);
+      font-weight: 600;
+    }
+
+    .btn-card-detail:hover {
+      background-color: var(--color-navy);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. CATALOGUE SIDEBAR (ASIDE: AMENITIES CHECKLIST & NEIGHBORHOOD GUIDE)
+       ========================================================================== */
+    .catalogue-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: sticky;
+      top: 6.25rem;
+    }
+
+    .sidebar-widget {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-widget h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .amenity-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--color-slate);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--color-terracotta);
+      cursor: pointer;
+    }
+
+    .neighborhood-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .neighborhood-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-alabaster);
+      border: 1px solid var(--color-border);
+      font-size: 0.88rem;
+    }
+
+    .neighborhood-item strong {
+      color: var(--color-navy);
+      display: block;
+    }
+
+    .neighborhood-item small {
+      color: var(--color-muted);
+      font-size: 0.78rem;
+    }
+
+    .neighborhood-count {
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-gold-soft);
+      color: var(--color-navy);
+    }
+
+    /* ==========================================================================
+       7. PURE-CSS PROPERTY DETAIL MODALS (:target)
+       ========================================================================== */
+    .property-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background-color: rgba(18, 32, 47, 0.76);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .property-modal:target {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px);
+      transition: transform 0.32s ease;
+    }
+
+    .property-modal:target .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background-color: var(--color-sand);
+      color: var(--color-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .modal-close:hover {
+      background-color: var(--color-terracotta);
+      color: #ffffff;
+    }
+
+    .modal-gallery-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 0.85rem;
+      margin-block: 1.25rem 1.5rem;
+    }
+
+    .modal-gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .modal-gallery-stack {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .modal-amenities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-block: 1rem 1.5rem;
+    }
+
+    .modal-amenities li {
+      padding: 0.55rem 0.75rem;
+      background-color: var(--color-alabaster);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--color-navy);
+    }
+
+    /* ==========================================================================
+       8. FEATURED ARCHITECTURAL SHOWCASE GALLERY (CSS GRID MOSAIC)
+       ========================================================================== */
+    .showcase-section {
+      padding-block: 4.5rem;
+      background-color: var(--color-sand);
+      border-block: 1px solid var(--color-border);
+    }
+
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 220px;
+      gap: 1.25rem;
+    }
+
+    .mosaic-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mosaic-item--large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .mosaic-item--wide {
+      grid-column: span 2;
+    }
+
+    .mosaic-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .mosaic-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .mosaic-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(18, 32, 47, 0.88), transparent);
+      color: #ffffff;
+    }
+
+    .mosaic-caption strong {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      display: block;
+    }
+
+    .mosaic-caption span {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ==========================================================================
+       9. AGENT INFO SECTION & SCHEDULE PRIVATE TOUR FORM
+       ========================================================================== */
+    .agents-section {
+      padding-block: 5rem;
+    }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.85rem;
+      margin-bottom: 4rem;
+    }
+
+    .agent-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .agent-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .agent-photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--color-navy);
+    }
+
+    .agent-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.55s ease;
+    }
+
+    .agent-card:hover .agent-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .agent-rating-pill {
+      position: absolute;
+      bottom: 0.85rem;
+      right: 0.85rem;
+      background-color: var(--color-navy);
+      color: #f4d9a3;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .agent-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .agent-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .agent-name {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .agent-bio {
+      font-size: 0.9rem;
+      color: var(--color-slate);
+      margin-bottom: 1.15rem;
+    }
+
+    .agent-metrics {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 0.85rem;
+      border-block: 1px solid var(--color-border);
+      margin-bottom: 1.15rem;
+      font-size: 0.82rem;
+      color: var(--color-muted);
+    }
+
+    .agent-metrics strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--color-navy);
+    }
+
+    .agent-contact-links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .agent-contact-links a {
+      flex: 1;
+      text-align: center;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Private Consultation & Viewing Booking Section */
+    .consultation-box {
+      background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.75rem;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .consultation-copy h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+
+    .consultation-copy p {
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 1.5rem;
+    }
+
+    .consultation-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+      color: #f4d9a3;
+    }
+
+    .consultation-form {
+      background-color: var(--color-surface);
+      color: var(--color-navy);
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .consultation-form .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .consultation-form textarea.form-control {
+      height: auto;
+      padding-block: 0.75rem;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-navy);
+      color: rgba(255, 255, 255, 0.78);
+      padding-block: 4.25rem 2.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand .brand-logo {
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.92rem;
+      max-width: 34ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-col a:hover {
+      color: #f4d9a3;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      height: 2.75rem;
+      padding-inline: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer-legal-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-spotlight {
+        max-width: 540px;
+      }
+
+      .search-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-submit-btn {
+        grid-column: 1 / -1;
+      }
+
+      .catalogue-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .catalogue-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .agents-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .consultation-box {
+        grid-template-columns: 1fr;
+        padding: 2.25rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+      }
+
+      .primary-nav {
+        position: absolute;
+        top: 5rem;
+        left: 0;
+        right: 0;
+        background-color: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.5rem;
+        gap: 1.25rem;
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+
+      .nav-toggle-input:checked ~ .primary-nav {
+        display: flex;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+
+      .nav-actions {
+        flex-direction: column;
+      }
+
+      .nav-actions .btn {
+        width: 100%;
+      }
+
+      .search-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalogue-sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-mosaic {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 230px;
+      }
+
+      .mosaic-item--large,
+      .mosaic-item--wide {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .agents-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .consultation-form {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-amenities {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & SEMANTIC NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Aurelia Estates Home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Aurelia <em>Estates</em></span>
+      </a>
+
+      <!-- Pure CSS Mobile Menu Toggle -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#listings">Properties</a></li>
+          <li><a href="#gallery-showcase">Architecture</a></li>
+          <li><a href="#advisors">Our Advisors</a></li>
+          <li><a href="#neighborhoods">Neighborhoods</a></li>
+          <li><a href="#schedule-tour">Private Viewing</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#schedule-tour" class="btn btn-outline">List Your Home</a>
+          <a href="#listings" class="btn btn-primary">Explore 240+ Homes</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION & FEATURED SPOTLIGHT
+         ====================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Curated Architectural Portfolio &bull; 2026</span>
+          <h1 id="hero-heading" class="hero-title">
+            Discover Residences Crafted for <em>Timeless Living</em>
+          </h1>
+          <p class="hero-subtitle">
+            From sunlit coastal villas in Malibu to glass-walled penthouses overlooking Central Park, explore verified architectural properties represented by senior private client advisors.
+          </p>
+          <dl class="hero-stats">
+            <div class="hero-stat-item">
+              <dt>$2.8B+</dt>
+              <dd>Closed Portfolio Volume</dd>
+            </div>
+            <div class="hero-stat-item">
+              <dt>180+</dt>
+              <dd>Exclusive Active Listings</dd>
+            </div>
+            <div class="hero-stat-item">
+              <dt>99.2%</dt>
+              <dd>Client Satisfaction Score</dd>
+            </div>
+          </dl>
+        </div>
+
+        <article class="hero-spotlight" aria-label="Featured Property Spotlight">
+          <figure class="hero-spotlight-media">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Modern cantilevered infinity pool villa at twilight">
+            <figcaption class="spotlight-tag">Signature Listing</figcaption>
+          </figure>
+          <h2>Villa Solis &mdash; Pacific Palisades</h2>
+          <p>6 Beds &bull; 7.5 Baths &bull; 8,450 Sq. Ft. &bull; Panoramic Ocean Horizon</p>
+          <div class="hero-spotlight-footer">
+            <span class="spotlight-price">$11,450,000</span>
+            <a href="#modal-villa-solis" class="btn btn-accent">Inspect Residence</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEARCH & FILTER FORM BAR
+         ====================================================================== -->
+    <div class="container search-bar-wrapper">
+      <form class="property-search-form" action="#listings" method="get" aria-label="Property Search Form">
+        <div class="search-form-grid">
+          <div class="form-field">
+            <label for="search-location">City, Neighborhood, or ZIP</label>
+            <input type="text" id="search-location" name="location" class="form-control" placeholder="e.g. Beverly Hills, Tribeca, Aspen...">
+          </div>
+
+          <div class="form-field">
+            <label for="search-type">Property Style</label>
+            <select id="search-type" name="property_type" class="form-control">
+              <option value="all">All Architectural Styles</option>
+              <option value="villa">Coastal &amp; Hillside Villas</option>
+              <option value="penthouse">Skyline Penthouses</option>
+              <option value="modern">Contemporary Estates</option>
+              <option value="waterfront">Waterfront Sanctuaries</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="search-price">Price Range</label>
+            <select id="search-price" name="price_range" class="form-control">
+              <option value="any">Any Price Tier</option>
+              <option value="1m-3m">$1,500,000 &ndash; $3,000,000</option>
+              <option value="3m-6m">$3,000,000 &ndash; $6,000,000</option>
+              <option value="6m-10m">$6,000,000 &ndash; $10,000,000</option>
+              <option value="10m+">$10,000,000+</option>
+            </select>
+          </div>
+
+          <fieldset class="form-field bed-fieldset">
+            <legend>Bedrooms</legend>
+            <div class="bed-pills">
+              <input type="radio" id="beds-any" name="bedrooms" value="any" checked>
+              <label for="beds-any">Any</label>
+
+              <input type="radio" id="beds-2" name="bedrooms" value="2">
+              <label for="beds-2">2+</label>
+
+              <input type="radio" id="beds-3" name="bedrooms" value="3">
+              <label for="beds-3">3+</label>
+
+              <input type="radio" id="beds-4" name="bedrooms" value="4">
+              <label for="beds-4">4+</label>
+
+              <input type="radio" id="beds-5" name="bedrooms" value="5">
+              <label for="beds-5">5+</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary search-submit-btn">Search Listings</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ======================================================================
+         PROPERTY LISTINGS CATALOGUE WITH PURE-CSS CATEGORY FILTERING
+         ====================================================================== -->
+    <section id="listings" class="catalogue-section" aria-labelledby="catalogue-heading">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <span class="section-kicker">Curated Portfolio</span>
+            <h2 id="catalogue-heading" class="section-title">Featured Residences on the Market</h2>
+            <p class="section-desc">
+              Hover across any residence photograph to preview interior spaces, or filter instantaneously by architectural category.
+            </p>
+          </div>
+        </header>
+
+        <!-- Pure-CSS Radio Controls (Sibling to .filter-tabs-bar and .catalogue-layout) -->
+        <input type="radio" name="category-filter" id="filter-all" class="filter-radio" checked>
+        <input type="radio" name="category-filter" id="filter-villa" class="filter-radio">
+        <input type="radio" name="category-filter" id="filter-penthouse" class="filter-radio">
+        <input type="radio" name="category-filter" id="filter-modern" class="filter-radio">
+        <input type="radio" name="category-filter" id="filter-waterfront" class="filter-radio">
+
+        <div class="filter-tabs-bar" role="region" aria-label="Filter listings by category">
+          <div class="filter-tab-group">
+            <label for="filter-all" class="filter-tab-label">All Residences (6)</label>
+            <label for="filter-villa" class="filter-tab-label">Luxury Villas</label>
+            <label for="filter-penthouse" class="filter-tab-label">Penthouses</label>
+            <label for="filter-modern" class="filter-tab-label">Modernist Estates</label>
+            <label for="filter-waterfront" class="filter-tab-label">Waterfront</label>
+          </div>
+          <span class="filter-status-text">Tip: Move cursor left-to-right on property photos to browse galleries</span>
+        </div>
+
+        <div class="catalogue-layout">
+          <!-- PROPERTY GRID -->
+          <div class="property-grid">
+
+            <!-- CARD 1 -->
+            <article class="property-card" data-category="villa modern waterfront">
+              <div class="card-gallery">
+                <div class="card-badges">
+                  <span class="badge badge-status">For Sale</span>
+                  <span class="badge badge-featured">Architectural</span>
+                </div>
+                <div class="gallery-zones" aria-hidden="true">
+                  <div class="gallery-zone zone-1"></div>
+                  <div class="gallery-zone zone-2"></div>
+                  <div class="gallery-zone zone-3"></div>
+                </div>
+                <div class="gallery-track">
+                  <img class="gallery-slide slide-1" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="Villa Solis exterior pool terrace">
+                  <img class="gallery-slide slide-2" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Villa Solis open-plan living room">
+                  <img class="gallery-slide slide-3" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Villa Solis marble chef kitchen">
+                </div>
+                <div class="gallery-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-price-row">
+                  <span class="card-price">$11,450,000</span>
+                  <span class="card-type">Coastal Villa</span>
+                </div>
+                <h3 class="card-title"><a href="#modal-villa-solis">Villa Solis Oceanfront Sanctuary</a></h3>
+                <p class="card-location">&#9906; 14802 Pacific Coast Hwy, Pacific Palisades, CA</p>
+                <ul class="card-specs">
+                  <li><strong>6 Beds</strong><span>Suites</span></li>
+                  <li><strong>7.5 Baths</strong><span>Spa Marble</span></li>
+                  <li><strong>8,450</strong><span>Sq. Ft.</span></li>
+                </ul>
+                <div class="card-footer">
+                  <div class="card-agent-mini">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Elena Vance">
+                    <span>Elena Vance</span>
+                  </div>
+                  <a href="#modal-villa-solis" class="btn-card-detail">View Details</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="property-card" data-category="penthouse modern">
+              <div class="card-gallery">
+                <div class="card-badges">
+                  <span class="badge badge-status">For Sale</span>
+                  <span class="badge badge-new">New Listing</span>
+                </div>
+                <div class="gallery-zones" aria-hidden="true">
+                  <div class="gallery-zone zone-1"></div>
+                  <div class="gallery-zone zone-2"></div>
+                  <div class="gallery-zone zone-3"></div>
+                </div>
+                <div class="gallery-track">
+                  <img class="gallery-slide slide-1" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="The Mercer Sky Penthouse living space">
+                  <img class="gallery-slide slide-2" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="The Mercer private terrace">
+                  <img class="gallery-slide slide-3" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="The Mercer primary bedroom suite">
+                </div>
+                <div class="gallery-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-price-row">
+                  <span class="card-price">$8,900,000</span>
+                  <span class="card-type">Sky Penthouse</span>
+                </div>
+                <h3 class="card-title"><a href="#modal-mercer-penthouse">The Mercer Duplex Penthouse</a></h3>
+                <p class="card-location">&#9906; 92 Greene Street, SoHo, New York, NY</p>
+                <ul class="card-specs">
+                  <li><strong>4 Beds</strong><span>En-suite</span></li>
+                  <li><strong>4.5 Baths</strong><span>Limestone</span></li>
+                  <li><strong>4,620</strong><span>Sq. Ft.</span></li>
+                </ul>
+                <div class="card-footer">
+                  <div class="card-agent-mini">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Marcus Sterling">
+                    <span>Marcus Sterling</span>
+                  </div>
+                  <a href="#modal-mercer-penthouse" class="btn-card-detail">View Details</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="property-card" data-category="modern villa">
+              <div class="card-gallery">
+                <div class="card-badges">
+                  <span class="badge badge-status">For Sale</span>
+                  <span class="badge badge-featured">Editor's Pick</span>
+                </div>
+                <div class="gallery-zones" aria-hidden="true">
+                  <div class="gallery-zone zone-1"></div>
+                  <div class="gallery-zone zone-2"></div>
+                  <div class="gallery-zone zone-3"></div>
+                </div>
+                <div class="gallery-track">
+                  <img class="gallery-slide slide-1" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Cedar Ridge Glass Pavilion exterior">
+                  <img class="gallery-slide slide-2" src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=80" alt="Cedar Ridge courtyard lounge">
+                  <img class="gallery-slide slide-3" src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80" alt="Cedar Ridge spa bathroom">
+                </div>
+                <div class="gallery-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-price-row">
+                  <span class="card-price">$6,250,000</span>
+                  <span class="card-type">Modernist Estate</span>
+                </div>
+                <h3 class="card-title"><a href="#modal-cedar-ridge">Cedar Ridge Glass Pavilion</a></h3>
+                <p class="card-location">&#9906; 412 Red Mountain Rd, Aspen, CO</p>
+                <ul class="card-specs">
+                  <li><strong>5 Beds</strong><span>Mountain View</span></li>
+                  <li><strong>6 Baths</strong><span>Heated Slate</span></li>
+                  <li><strong>6,180</strong><span>Sq. Ft.</span></li>
+                </ul>
+                <div class="card-footer">
+                  <div class="card-agent-mini">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Clara Lindqvist">
+                    <span>Clara Lindqvist</span>
+                  </div>
+                  <a href="#modal-cedar-ridge" class="btn-card-detail">View Details</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="property-card" data-category="waterfront villa">
+              <div class="card-gallery">
+                <div class="card-badges">
+                  <span class="badge badge-status">For Sale</span>
+                  <span class="badge badge-new">Private Dock</span>
+                </div>
+                <div class="gallery-zones" aria-hidden="true">
+                  <div class="gallery-zone zone-1"></div>
+                  <div class="gallery-zone zone-2"></div>
+                  <div class="gallery-zone zone-3"></div>
+                </div>
+                <div class="gallery-track">
+                  <img class="gallery-slide slide-1" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Coral Gables Waterfront Residence">
+                  <img class="gallery-slide slide-2" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80" alt="Coral Gables courtyard">
+                  <img class="gallery-slide slide-3" src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80" alt="Coral Gables gourmet kitchen">
+                </div>
+                <div class="gallery-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-price-row">
+                  <span class="card-price">$9,750,000</span>
+                  <span class="card-type">Waterfront Villa</span>
+                </div>
+                <h3 class="card-title"><a href="#modal-villa-solis">Casa Serena Bayfront Estate</a></h3>
+                <p class="card-location">&#9906; 780 Arvida Pkwy, Coral Gables, FL</p>
+                <ul class="card-specs">
+                  <li><strong>6 Beds</strong><span>Guest Wing</span></li>
+                  <li><strong>7 Baths</strong><span>Travertine</span></li>
+                  <li><strong>7,900</strong><span>Sq. Ft.</span></li>
+                </ul>
+                <div class="card-footer">
+                  <div class="card-agent-mini">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Elena Vance">
+                    <span>Elena Vance</span>
+                  </div>
+                  <a href="#modal-villa-solis" class="btn-card-detail">View Details</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 5 -->
+            <article class="property-card" data-category="penthouse waterfront">
+              <div class="card-gallery">
+                <div class="card-badges">
+                  <span class="badge badge-status">For Sale</span>
+                </div>
+                <div class="gallery-zones" aria-hidden="true">
+                  <div class="gallery-zone zone-1"></div>
+                  <div class="gallery-zone zone-2"></div>
+                  <div class="gallery-zone zone-3"></div>
+                </div>
+                <div class="gallery-track">
+                  <img class="gallery-slide slide-1" src="https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&fit=crop&w=800&q=80" alt="Harborview Sky Residence">
+                  <img class="gallery-slide slide-2" src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=800&q=80" alt="Harborview dining room">
+                  <img class="gallery-slide slide-3" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80" alt="Harborview reading lounge">
+                </div>
+                <div class="gallery-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-price-row">
+                  <span class="card-price">$4,850,000</span>
+                  <span class="card-type">Harbor Penthouse</span>
+                </div>
+                <h3 class="card-title"><a href="#modal-mercer-penthouse">The Embarcadero Crown Penthouse</a></h3>
+                <p class="card-location">&#9906; 350 Spear Street, San Francisco, CA</p>
+                <ul class="card-specs">
+                  <li><strong>3 Beds</strong><span>Bay Views</span></li>
+                  <li><strong>3.5 Baths</strong><span>Quartzite</span></li>
+                  <li><strong>3,410</strong><span>Sq. Ft.</span></li>
+                </ul>
+                <div class="card-footer">
+                  <div class="card-agent-mini">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Marcus Sterling">
+                    <span>Marcus Sterling</span>
+                  </div>
+                  <a href="#modal-mercer-penthouse" class="btn-card-detail">View Details</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 6 -->
+            <article class="property-card" data-category="modern">
+              <div class="card-gallery">
+                <div class="card-badges">
+                  <span class="badge badge-status">For Sale</span>
+                  <span class="badge badge-featured">Zero-Energy</span>
+                </div>
+                <div class="gallery-zones" aria-hidden="true">
+                  <div class="gallery-zone zone-1"></div>
+                  <div class="gallery-zone zone-2"></div>
+                  <div class="gallery-zone zone-3"></div>
+                </div>
+                <div class="gallery-track">
+                  <img class="gallery-slide slide-1" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Oakridge Cantilever House">
+                  <img class="gallery-slide slide-2" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Oakridge double-height atrium">
+                  <img class="gallery-slide slide-3" src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=800&q=80" alt="Oakridge outdoor pavilion">
+                </div>
+                <div class="gallery-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-price-row">
+                  <span class="card-price">$3,920,000</span>
+                  <span class="card-type">Architectural Home</span>
+                </div>
+                <h3 class="card-title"><a href="#modal-cedar-ridge">Oakridge Cantilever Courtyard Home</a></h3>
+                <p class="card-location">&#9906; 1904 Westlake Drive, Austin, TX</p>
+                <ul class="card-specs">
+                  <li><strong>4 Beds</strong><span>Studio Loft</span></li>
+                  <li><strong>4.5 Baths</strong><span>Terrazzo</span></li>
+                  <li><strong>4,890</strong><span>Sq. Ft.</span></li>
+                </ul>
+                <div class="card-footer">
+                  <div class="card-agent-mini">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Clara Lindqvist">
+                    <span>Clara Lindqvist</span>
+                  </div>
+                  <a href="#modal-cedar-ridge" class="btn-card-detail">View Details</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- SIDEBAR (ASIDE) -->
+          <aside class="catalogue-sidebar" aria-label="Refinement Filters and Market Highlights">
+            <div class="sidebar-widget">
+              <h3>Must-Have Amenities</h3>
+              <form action="#listings" method="get">
+                <ul class="amenity-checklist">
+                  <li>
+                    <label class="checkbox-row">
+                      <input type="checkbox" name="amenity" value="pool" checked>
+                      <span>Infinity Edge Pool &amp; Spa</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="checkbox-row">
+                      <input type="checkbox" name="amenity" value="wine">
+                      <span>Temperature-Controlled Wine Cellar</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="checkbox-row">
+                      <input type="checkbox" name="amenity" value="smart" checked>
+                      <span>Lutron Smart Home Automation</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="checkbox-row">
+                      <input type="checkbox" name="amenity" value="ev">
+                      <span>Private EV Garage &amp; Lift</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="checkbox-row">
+                      <input type="checkbox" name="amenity" value="dock">
+                      <span>Deep-Water Yacht Mooring</span>
+                    </label>
+                  </li>
+                </ul>
+                <button type="submit" class="btn btn-outline" style="width: 100%;">Apply Preferences</button>
+              </form>
+            </div>
+
+            <div id="neighborhoods" class="sidebar-widget">
+              <h3>Prime Enclaves</h3>
+              <ul class="neighborhood-list">
+                <li class="neighborhood-item">
+                  <div>
+                    <strong>Pacific Palisades, CA</strong>
+                    <small>Avg. $1,420 / sq. ft.</small>
+                  </div>
+                  <span class="neighborhood-count">42 Homes</span>
+                </li>
+                <li class="neighborhood-item">
+                  <div>
+                    <strong>SoHo &amp; Tribeca, NY</strong>
+                    <small>Avg. $2,180 / sq. ft.</small>
+                  </div>
+                  <span class="neighborhood-count">38 Homes</span>
+                </li>
+                <li class="neighborhood-item">
+                  <div>
+                    <strong>Red Mountain, Aspen</strong>
+                    <small>Avg. $1,950 / sq. ft.</small>
+                  </div>
+                  <span class="neighborhood-count">19 Homes</span>
+                </li>
+                <li class="neighborhood-item">
+                  <div>
+                    <strong>Coral Gables, FL</strong>
+                    <small>Avg. $1,290 / sq. ft.</small>
+                  </div>
+                  <span class="neighborhood-count">31 Homes</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ARCHITECTURAL INTERIOR & EXTERIOR GALLERY SHOWCASE
+         ====================================================================== -->
+    <section id="gallery-showcase" class="showcase-section" aria-labelledby="showcase-heading">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <span class="section-kicker">Design &amp; Craftsmanship</span>
+            <h2 id="showcase-heading" class="section-title">Architectural Spaces That Inspire</h2>
+            <p class="section-desc">
+              Every residence in the Aurelia collection is vetted for material authenticity, natural light orientation, and indoor-outdoor harmony.
+            </p>
+          </div>
+          <a href="#schedule-tour" class="btn btn-primary">Request Private Lookbook</a>
+        </header>
+
+        <div class="gallery-mosaic">
+          <figure class="mosaic-item mosaic-item--large">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Double-height travertine living pavilion">
+            <figcaption class="mosaic-caption">
+              <strong>Double-Height Travertine Pavilions</strong>
+              <span>Seamless 18-foot pocketing glass walls connecting salon and terrace</span>
+            </figcaption>
+          </figure>
+
+          <figure class="mosaic-item">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="Sculptural Calacatta marble kitchen island">
+            <figcaption class="mosaic-caption">
+              <strong>Culinary Ateliers</strong>
+              <span>Book-matched Italian marble &amp; Gaggenau suites</span>
+            </figcaption>
+          </figure>
+
+          <figure class="mosaic-item">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=80" alt="Minimalist limestone soaking bath">
+            <figcaption class="mosaic-caption">
+              <strong>Private Wellness Spas</strong>
+              <span>Cedar saunas, cold plunges &amp; monolithic stone baths</span>
+            </figcaption>
+          </figure>
+
+          <figure class="mosaic-item mosaic-item--wide">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Cantilevered twilight pool deck">
+            <figcaption class="mosaic-caption">
+              <strong>Horizon Infinity Terraces</strong>
+              <span>Custom outdoor hearth lounges engineered for year-round entertaining</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         AGENT INFO SECTION & PRIVATE VIEWING REQUEST FORM
+         ====================================================================== -->
+    <section id="advisors" class="agents-section" aria-labelledby="advisors-heading">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <span class="section-kicker">Private Client Advisory</span>
+            <h2 id="advisors-heading" class="section-title">Meet Our Senior Managing Partners</h2>
+            <p class="section-desc">
+              Our advisors combine architectural fluency, discreet off-market access, and data-backed valuation expertise.
+            </p>
+          </div>
+        </header>
+
+        <div class="agents-grid">
+          <!-- AGENT 1 -->
+          <article class="agent-card">
+            <div class="agent-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Portrait of Elena Vance, Senior Partner">
+              <span class="agent-rating-pill">&#9733; 5.0 (64 Reviews)</span>
+            </div>
+            <div class="agent-content">
+              <span class="agent-role">Founding Partner &bull; Coastal &amp; Architectural</span>
+              <h3 class="agent-name">Elena Vance</h3>
+              <p class="agent-bio">
+                Former architectural historian specializing in mid-century modern landmarks and trophy coastal estates across Malibu, Pacific Palisades, and Coral Gables.
+              </p>
+              <div class="agent-metrics">
+                <div><strong>$940M+</strong><span>Career Sales</span></div>
+                <div><strong>14 Yrs</strong><span>Experience</span></div>
+                <div><strong>DRE #0194</strong><span>Licensed</span></div>
+              </div>
+              <div class="agent-contact-links">
+                <a href="tel:+13105550192" class="btn-outline">+1 (310) 555-0192</a>
+                <a href="#schedule-tour" class="btn-primary">Book Elena</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AGENT 2 -->
+          <article class="agent-card">
+            <div class="agent-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80" alt="Portrait of Marcus Sterling, Director of Penthouses">
+              <span class="agent-rating-pill">&#9733; 4.98 (51 Reviews)</span>
+            </div>
+            <div class="agent-content">
+              <span class="agent-role">Managing Director &bull; Urban Penthouses</span>
+              <h3 class="agent-name">Marcus Sterling</h3>
+              <p class="agent-bio">
+                Advises international principals, family offices, and tech founders on trophy sky residences in Manhattan, San Francisco, and London.
+              </p>
+              <div class="agent-metrics">
+                <div><strong>$1.1B+</strong><span>Career Sales</span></div>
+                <div><strong>16 Yrs</strong><span>Experience</span></div>
+                <div><strong>NY #1049</strong><span>Licensed</span></div>
+              </div>
+              <div class="agent-contact-links">
+                <a href="tel:+12125550148" class="btn-outline">+1 (212) 555-0148</a>
+                <a href="#schedule-tour" class="btn-primary">Book Marcus</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AGENT 3 -->
+          <article class="agent-card">
+            <div class="agent-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80" alt="Portrait of Clara Lindqvist, Resort & Mountain Estates">
+              <span class="agent-rating-pill">&#9733; 5.0 (47 Reviews)</span>
+            </div>
+            <div class="agent-content">
+              <span class="agent-role">Senior Advisor &bull; Sustainable &amp; Resort Estates</span>
+              <h3 class="agent-name">Clara Lindqvist</h3>
+              <p class="agent-bio">
+                LEED-accredited real estate strategist representing net-zero modern compounds, alpine retreats in Aspen, and equestrian acreage in Austin.
+              </p>
+              <div class="agent-metrics">
+                <div><strong>$780M+</strong><span>Career Sales</span></div>
+                <div><strong>11 Yrs</strong><span>Experience</span></div>
+                <div><strong>CO #4028</strong><span>Licensed</span></div>
+              </div>
+              <div class="agent-contact-links">
+                <a href="tel:+19705550177" class="btn-outline">+1 (970) 555-0177</a>
+                <a href="#schedule-tour" class="btn-primary">Book Clara</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PRIVATE VIEWING & AGENT CONTACT FORM -->
+        <div id="schedule-tour" class="consultation-box">
+          <div class="consultation-copy">
+            <span class="section-kicker" style="color: #f4d9a3;">Bespoke Representation</span>
+            <h2>Schedule a Private In-Person or Live Virtual Tour</h2>
+            <p>
+              Connect directly with a managing partner to arrange a confidential showing, request full architectural floor plans, or receive a complimentary valuation of your residence.
+            </p>
+            <ul class="consultation-perks">
+              <li>&#10003; Same-day private architectural dossiers &amp; floor plans</li>
+              <li>&#10003; Access to 60+ whispered off-market listings</li>
+              <li>&#10003; Dedicated legal, tax, and cross-border advisory desk</li>
+            </ul>
+          </div>
+
+          <form class="consultation-form" action="#schedule-tour" method="post" aria-label="Schedule Private Viewing Form">
+            <div class="form-field">
+              <label for="client-name">Full Name *</label>
+              <input type="text" id="client-name" name="client_name" class="form-control" placeholder="Julianne Mercer" required>
+            </div>
+
+            <div class="form-field">
+              <label for="client-email">Email Address *</label>
+              <input type="email" id="client-email" name="client_email" class="form-control" placeholder="julianne@domain.com" required>
+            </div>
+
+            <div class="form-field">
+              <label for="client-phone">Phone Number</label>
+              <input type="tel" id="client-phone" name="client_phone" class="form-control" placeholder="+1 (555) 234-5678">
+            </div>
+
+            <div class="form-field">
+              <label for="selected-advisor">Preferred Advisor</label>
+              <select id="selected-advisor" name="advisor" class="form-control">
+                <option value="elena">Elena Vance (Coastal &amp; Villas)</option>
+                <option value="marcus">Marcus Sterling (Urban Penthouses)</option>
+                <option value="clara">Clara Lindqvist (Modern &amp; Alpine)</option>
+              </select>
+            </div>
+
+            <div class="form-field full-span">
+              <label for="residence-interest">Residence of Interest &amp; Preferred Date</label>
+              <textarea id="residence-interest" name="message" rows="3" class="form-control" placeholder="Tell us which residence you would like to tour or describe your acquisition criteria..."></textarea>
+            </div>
+
+            <div class="full-span">
+              <button type="submit" class="btn btn-accent" style="width: 100%; height: 3.1rem;">Request Confidential Viewing</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PURE-CSS PROPERTY DETAIL MODALS (:target)
+       ======================================================================== -->
+  <div id="modal-villa-solis" class="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-solis-title">
+    <div class="modal-dialog">
+      <a href="#listings" class="modal-close" aria-label="Close modal">&times;</a>
+      <span class="section-kicker">Pacific Palisades, CA &bull; $11,450,000</span>
+      <h2 id="modal-solis-title" class="section-title">Villa Solis Oceanfront Sanctuary</h2>
+      <p style="color: var(--color-slate); margin-top: 0.35rem;">
+        Designed by studio Atelier K, this 8,450 sq. ft. limestone and teak coastal residence features a 75-foot zero-edge pool, private beach path access, and panoramic views from Santa Monica Bay to Point Dume.
+      </p>
+      <div class="modal-gallery-grid">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Villa Solis pool exterior">
+        <div class="modal-gallery-stack">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Villa Solis living salon">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80" alt="Villa Solis kitchen">
+        </div>
+      </div>
+      <h3 style="font-family: var(--font-serif); font-size: 1.15rem;">Architectural Highlights &amp; Amenities</h3>
+      <ul class="modal-amenities">
+        <li>6 En-Suite Bedrooms</li>
+        <li>7.5 Spa Bathrooms</li>
+        <li>75-ft Infinity Pool</li>
+        <li>1,200-Bottle Wine Vault</li>
+        <li>Sub-Zero &amp; Gaggenau Kitchen</li>
+        <li>4-Car Subterranean Gallery</li>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: flex-end;">
+        <a href="#listings" class="btn btn-outline">Back to Portfolio</a>
+        <a href="#schedule-tour" class="btn btn-primary">Schedule Viewing with Elena Vance</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-mercer-penthouse" class="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-mercer-title">
+    <div class="modal-dialog">
+      <a href="#listings" class="modal-close" aria-label="Close modal">&times;</a>
+      <span class="section-kicker">SoHo, New York, NY &bull; $8,900,000</span>
+      <h2 id="modal-mercer-title" class="section-title">The Mercer Duplex Penthouse</h2>
+      <p style="color: var(--color-slate); margin-top: 0.35rem;">
+        Crowning an 1888 cast-iron landmark in the heart of SoHo, this sun-drenched duplex penthouse pairs 14-foot barrel-vaulted ceilings with 1,400 sq. ft. of landscaped wrap-around terraces.
+      </p>
+      <div class="modal-gallery-grid">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="The Mercer living room">
+        <div class="modal-gallery-stack">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="The Mercer terrace">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" alt="The Mercer primary suite">
+        </div>
+      </div>
+      <h3 style="font-family: var(--font-serif); font-size: 1.15rem;">Architectural Highlights &amp; Amenities</h3>
+      <ul class="modal-amenities">
+        <li>Keyed Private Elevator</li>
+        <li>1,400 Sq. Ft. Terrace</li>
+        <li>Wood-Burning Fireplace</li>
+        <li>24-Hour White-Glove Doorman</li>
+        <li>Custom Oak Library</li>
+        <li>Private Wellness Studio</li>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: flex-end;">
+        <a href="#listings" class="btn btn-outline">Back to Portfolio</a>
+        <a href="#schedule-tour" class="btn btn-primary">Schedule Viewing with Marcus Sterling</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-cedar-ridge" class="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cedar-title">
+    <div class="modal-dialog">
+      <a href="#listings" class="modal-close" aria-label="Close modal">&times;</a>
+      <span class="section-kicker">Aspen, CO &bull; $6,250,000</span>
+      <h2 id="modal-cedar-title" class="section-title">Cedar Ridge Glass Pavilion</h2>
+      <p style="color: var(--color-slate); margin-top: 0.35rem;">
+        Cantilevered above Roaring Fork Valley with unobstructed views of Ajax Mountain, Cedar Ridge pairs charred shou-sugi-ban cedar, board-formed concrete, and triple-pane architectural glass.
+      </p>
+      <div class="modal-gallery-grid">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" alt="Cedar Ridge exterior">
+        <div class="modal-gallery-stack">
+          <img src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=600&q=80" alt="Cedar Ridge lounge">
+          <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=600&q=80" alt="Cedar Ridge spa bath">
+        </div>
+      </div>
+      <h3 style="font-family: var(--font-serif); font-size: 1.15rem;">Architectural Highlights &amp; Amenities</h3>
+      <ul class="modal-amenities">
+        <li>Ski-In / Ski-Out Gear Room</li>
+        <li>Geothermal Radiant Floors</li>
+        <li>Outdoor Cedar Onsen Spa</li>
+        <li>Solar Roof + Battery Array</li>
+        <li>Heated Snow-Melt Driveway</li>
+        <li>Acoustic Screening Room</li>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: flex-end;">
+        <a href="#listings" class="btn btn-outline">Back to Portfolio</a>
+        <a href="#schedule-tour" class="btn btn-primary">Schedule Viewing with Clara Lindqvist</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>Aurelia <em>Estates</em></span>
+          </a>
+          <p>
+            An independent architectural real estate brokerage representing distinctive residences across North America's premier coastal, urban, and alpine enclaves.
+          </p>
+          <p style="font-size: 0.84rem; color: rgba(255,255,255,0.58);">
+            450 North Canon Drive, Suite 300, Beverly Hills, CA 90210
+          </p>
+        </div>
+
+        <nav class="footer-col" aria-label="Portfolio Links">
+          <h4>Portfolio</h4>
+          <ul>
+            <li><a href="#listings">All Active Listings</a></li>
+            <li><a href="#listings">Coastal &amp; Oceanfront</a></li>
+            <li><a href="#listings">Urban Penthouses</a></li>
+            <li><a href="#gallery-showcase">Architectural Archive</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Advisory Links">
+          <h4>Advisory</h4>
+          <ul>
+            <li><a href="#advisors">Managing Partners</a></li>
+            <li><a href="#schedule-tour">Private Client Desk</a></li>
+            <li><a href="#schedule-tour">Property Valuation</a></li>
+            <li><a href="#neighborhoods">Market Intelligence</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h4>Private Market Dispatch</h4>
+          <p style="font-size: 0.88rem;">
+            Receive fortnightly alerts on newly listed architectural homes and off-market opportunities.
+          </p>
+          <form class="newsletter-form" action="#top" method="post" aria-label="Newsletter Subscription">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-accent">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aurelia Estates International Realty. All rights reserved. Equal Housing Opportunity.</p>
+        <ul class="footer-legal-links">
+          <li><a href="#top">Privacy Policy</a></li>
+          <li><a href="#top">Terms of Service</a></li>
+          <li><a href="#top">Fair Housing Notice</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
